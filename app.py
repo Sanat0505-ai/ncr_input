@@ -34,11 +34,6 @@ except Exception as exc:
     ncr_suggestion = ""
     st.warning(f"Database connection: {exc}")
 
-with st.expander("Database configuration", expanded=not bool(db_url())):
-    st.write("Add your Neon connection string in Streamlit Secrets:")
-    st.code('DATABASE_URL = "postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require"', language="toml")
-    st.caption("Never publish your database password in GitHub or in app.py.")
-
 st.divider()
 with st.form("ncr_form"):
     st.subheader("1. Basic information")
